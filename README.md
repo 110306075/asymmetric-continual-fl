@@ -49,13 +49,6 @@ The mean paired Dice gain must strictly exceed a predefined minimum improvement,
 
 The caller provides the model, loss, loaders and training arguments. The group resolver supports MONAI DynUNet parameter naming or explicit regular expressions. Register a newcomer with `assess_on_arrival=True`, perform a federated round, evaluate the two states returned by `predictor_state(client_id, 'global')` and `predictor_state(client_id, 'personal')` on the same held-out cases, and call `select_personalization` with the paired scores before continuing. The selected predictor can then be retrieved with `predictor_state(client_id)`.
 
-## Basic checks
-
-```bash
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-```
-
 ## Scope
 
 This repository presents selected components of the author's contribution to a coauthored research project. It is an in-process FL implementation rather than a network deployment or full paper reproduction. The dual-path training mechanism is extracted from the final research trainer. The confidence-guided continuation policy is implemented here as the intended final workflow; the original comparative experiments continued both pathways to collect results. Synthetic checks verify core operations, not clinical segmentation performance or full experimental equivalence. No pilot package, institutional data, trained models or detailed experimental configurations are included.
